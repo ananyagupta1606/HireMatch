@@ -136,6 +136,18 @@ hr {
 	gap: 1rem;
 	align-items: center;
 	flex-wrap: wrap;
+	margin-left: auto;
+}
+
+.nav-actions {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	margin-left: 1rem;
+}
+
+.mobile-nav-toggle {
+	display: none;
 }
 
 .nav a {
@@ -3587,18 +3599,6 @@ textarea:disabled {
 		flex-wrap: wrap;
 	}
 
-	.nav-in {
-		height: auto;
-		min-height: 56px;
-		padding-top: 10px;
-		padding-bottom: 10px;
-		align-items: flex-start;
-	}
-
-	.nav nav {
-		justify-content: flex-end;
-		gap: 0.65rem;
-	}
 }
 
 @media (max-width: 600px) {
@@ -3759,16 +3759,6 @@ textarea:disabled {
 
 	.candidate-withdraw-dialog .confirm-actions {
 		flex-direction: column;
-	}
-
-	.nav-in {
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 10px;
-	}
-
-	.nav nav {
-		justify-content: flex-start;
 	}
 
 	.notification-panel {
@@ -4953,18 +4943,6 @@ button {
 
 /* TABLET */
 @media (max-width: 760px) {
-  .nav-in {
-    flex-wrap: wrap;
-    align-items: center;
-  }
-
-  .nav nav {
-    width: 100%;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    gap: 0.5rem 0.85rem;
-  }
-
   .job-detail-header {
     flex-wrap: wrap;
   }
@@ -4984,14 +4962,6 @@ button {
   .wrap {
     padding-left: 12px;
     padding-right: 12px;
-  }
-
-  .nav-in {
-    align-items: flex-start;
-  }
-
-  .nav nav {
-    gap: 0.5rem 0.7rem;
   }
 
   .recruiter-form-row {
@@ -5034,11 +5004,6 @@ button {
     font-size: 1.5rem;
   }
 
-  .nav nav {
-    gap: 0.4rem 0.55rem;
-    font-size: 0.85rem;
-  }
-
   .jobs-hero {
     padding: 1.1rem;
   }
@@ -5050,4 +5015,235 @@ button {
   .recruiter-dashboard-overview {
     padding: 1rem;
   }
+}
+
+@media (min-width: 601px) and (max-width: 760px) {
+	.nav-in {
+		gap: 0.55rem;
+	}
+
+	.brand {
+		font-size: 1.15rem;
+	}
+
+	.nav nav {
+		flex-wrap: nowrap;
+		gap: 0.55rem;
+		font-size: 0.9rem;
+	}
+
+	.nav-actions {
+		gap: 0.5rem;
+		margin-left: 0.65rem;
+	}
+
+	.user-menu-trigger {
+		max-width: min(22vw, 9.5rem);
+		padding: 0.4rem 0.35rem;
+		font-size: 0.9rem;
+	}
+}
+
+@media (max-width: 600px) {
+	.nav-in {
+		position: relative;
+		flex-direction: row;
+		flex-wrap: nowrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.45rem;
+		padding-top: 0.65rem;
+		padding-bottom: 0.65rem;
+	}
+
+	.nav nav {
+		display: none;
+	}
+
+	.nav nav.nav-links--open {
+		position: absolute;
+		z-index: 20;
+		top: calc(100% - 0.2rem);
+		right: 0.75rem;
+		display: flex;
+		width: min(250px, calc(100vw - 1.5rem));
+		flex-direction: column;
+		align-items: stretch;
+		justify-content: flex-start;
+		margin-left: 0;
+		gap: 0.15rem;
+		padding: 0.45rem;
+		border: 1px solid rgba(255, 255, 255, 0.12);
+		border-radius: 12px;
+		background: #223249;
+		box-shadow: 0 12px 30px rgba(13, 23, 38, 0.3);
+	}
+
+	.nav nav.nav-links--open a {
+		padding: 0.65rem 0.75rem;
+		border-radius: 7px;
+	}
+
+	.nav-actions {
+		min-width: 0;
+		gap: 0.45rem;
+		margin-left: auto;
+	}
+
+	.mobile-nav-toggle {
+		display: inline-grid;
+		width: 38px;
+		height: 38px;
+		flex: 0 0 auto;
+		place-items: center;
+		padding: 0;
+		border: 1px solid rgba(255, 255, 255, 0.2);
+		border-radius: 8px;
+		background: rgba(255, 255, 255, 0.08);
+		color: #fff;
+		cursor: pointer;
+	}
+
+	.mobile-nav-toggle svg {
+		width: 20px;
+		height: 20px;
+		fill: none;
+		stroke: currentColor;
+		stroke-linecap: round;
+		stroke-width: 2;
+	}
+
+	.mobile-nav-toggle:hover {
+		background: rgba(255, 255, 255, 0.15);
+	}
+
+	.brand {
+		font-size: 1.15rem;
+		white-space: nowrap;
+	}
+}
+
+@media (max-width: 600px) {
+	.nav-in {
+		gap: 0.35rem;
+	}
+
+	.nav-actions {
+		gap: 0.3rem;
+	}
+
+	.nav-actions--user .notification-toggle {
+		width: 32px;
+		height: 32px;
+	}
+
+	.user-menu-trigger {
+		max-width: min(26vw, 9rem);
+		padding: 0.35rem 0.25rem;
+		font-size: 0.84rem;
+	}
+
+	.nav-actions--guest .btn.small {
+		padding: 0.4rem 0.55rem;
+	}
+}
+
+@media (max-width: 380px) {
+	.brand {
+		font-size: 1.05rem;
+	}
+
+	.nav nav.nav-links--open {
+		font-size: 0.85rem;
+	}
+
+	.nav-actions--user .user-menu-trigger {
+		max-width: 5.2rem;
+	}
+}
+
+@media (max-width: 760px) {
+	.candidate-dashboard,
+	.candidate-dashboard > * {
+		min-width: 0;
+	}
+
+	.candidate-dashboard {
+		zoom: 1;
+	}
+
+	.candidate-upcoming-interview-copy,
+	.candidate-application-main {
+		min-width: 0;
+	}
+
+	.candidate-upcoming-interview h2,
+	.candidate-upcoming-interview p,
+	.candidate-job-title,
+	.candidate-job-meta,
+	.candidate-interview-card time,
+	.candidate-interview-logistics,
+	.candidate-interview-instructions {
+		overflow-wrap: anywhere;
+	}
+
+	.candidate-application-filters {
+		max-width: 100%;
+		overscroll-behavior-x: contain;
+		scrollbar-width: thin;
+	}
+
+	.candidate-application-card {
+		min-width: 0;
+	}
+
+	.candidate-application-actions {
+		align-self: stretch;
+	}
+}
+
+@media (max-width: 420px) {
+	.candidate-dashboard-overview {
+		padding: 1.1rem;
+	}
+
+	.candidate-dashboard-heading h1 {
+		font-size: 1.65rem;
+	}
+
+	.candidate-upcoming-interview {
+		padding: 0.85rem;
+	}
+
+	.candidate-upcoming-interview-actions {
+		width: 100%;
+		align-items: flex-start;
+		flex-direction: column;
+	}
+
+	.candidate-applications {
+		padding: 0.8rem;
+	}
+
+	.candidate-application-card {
+		padding: 0.85rem;
+	}
+
+	.candidate-application-progress .steps {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.candidate-application-progress .step {
+		text-align: center;
+	}
+
+	.candidate-stage-history li {
+		grid-template-columns: 1fr;
+		gap: 0.1rem;
+	}
+
+	.candidate-application-actions > * {
+		flex: 1 1 auto;
+	}
 }

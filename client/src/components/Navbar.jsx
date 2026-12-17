@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../AuthContext.jsx";
 import Notifications from "./Notifications.jsx";
@@ -5,6 +6,8 @@ import Notifications from "./Notifications.jsx";
 export default function Navbar() {
 	const { user, logout } = useAuth();
 	const nav = useNavigate();
+	const [menuOpen, setMenuOpen] = useState(false);
+	const closeMenu = () => setMenuOpen(false);
 
 	return (
 		<header className="nav">
@@ -13,24 +16,33 @@ export default function Navbar() {
 					HireMatch
 				</Link>
 
-				<nav>
+				<nav
+					id="primary-navigation"
+					className={`nav-links${menuOpen ? " nav-links--open" : ""}`}
+					aria-label="Main navigation"
+				>
 					{/* Candidate navigation */}
 					{user?.role === "candidate" && (
 						<>
-							<NavLink to="/">Jobs</NavLink>
-							<NavLink to="/applications">
+							<NavLink to="/" onClick={closeMenu}>Jobs</NavLink>
+							<NavLink to="/applications" onClick={closeMenu}>
 								My Applications
 							</NavLink>
-							<NavLink to="/profile">My Skills</NavLink>
+							<NavLink to="/profile" onClick={closeMenu}>My Skills</NavLink>
 						</>
 					)}
 
 					{/* Recruiter navigation */}
 					{user?.role === "recruiter" && (
-						<NavLink to="/dashboard">Dashboard</NavLink>
+						<NavLink to="/dashboard" onClick={closeMenu}>Dashboard</NavLink>
 					)}
 
-					{/* Logged-in user */}
+					{!user && <NavLink to="/" onClick={closeMenu}>Jobs</NavLink>}
+				</nav>
+
+				<div
+					className={`nav-actions${user ? " nav-actions--user" : " nav-actions--guest"}`}
+				>
 					{user ? (
 						<>
 							<Notifications />
@@ -44,7 +56,7 @@ export default function Navbar() {
 									<span aria-hidden="true">▾</span>
 								</button>
 								<div className="user-menu-dropdown">
-									<NavLink to="/account">My Account</NavLink>
+									<NavLink to="/account" onClick={closeMenu}>My Account</NavLink>
 									<button
 										type="button"
 										onClick={() => {
@@ -58,16 +70,31 @@ export default function Navbar() {
 							</div>
 						</>
 					) : (
-						/* Guest navigation */
 						<>
-							<NavLink to="/">Jobs</NavLink>
-							<NavLink to="/login">Log in</NavLink>
-							<NavLink to="/register" className="btn small">
+							<NavLink to="/login" onClick={closeMenu}>Log in</NavLink>
+							<NavLink to="/register" className="btn small" onClick={closeMenu}>
 								Sign up
 							</NavLink>
 						</>
 					)}
-				</nav>
+				</div>
+
+				<button
+					className="mobile-nav-toggle"
+					type="button"
+					aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+					aria-expanded={menuOpen}
+					aria-controls="primary-navigation"
+					onClick={() => setMenuOpen((open) => !open)}
+				>
+					<svg viewBox="0 0 24 24" aria-hidden="true">
+						{menuOpen ? (
+							<path d="m6 6 12 12M18 6 6 18" />
+						) : (
+							<path d="M4 7h16M4 12h16M4 17h16" />
+						)}
+					</svg>
+				</button>
 			</div>
 		</header>
 	);
