@@ -4903,3 +4903,151 @@ textarea:disabled {
 		padding: 0.55rem 0.65rem;
 	}
 }
+
+/* =====================================
+   RESPONSIVE IMPROVEMENTS - HIREMATCH
+===================================== */
+
+/* Prevent unwanted horizontal overflow */
+html,
+body {
+  max-width: 100%;
+}
+
+body {
+  overflow-x: clip;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+img,
+video,
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Prevent grid and flex children from overflowing */
+.wrap > *,
+.jobs-grid > *,
+.two-col > *,
+.job-detail-layout > *,
+.recruiter-dashboard > * {
+  min-width: 0;
+}
+
+/* Keep forms and controls within their containers */
+input,
+select,
+textarea,
+button {
+  max-width: 100%;
+}
+
+/* Remove artificial scaling from recruiter dashboard */
+.recruiter-dashboard {
+  zoom: 1;
+}
+
+/* TABLET */
+@media (max-width: 760px) {
+  .nav-in {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .nav nav {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.85rem;
+  }
+
+  .job-detail-header {
+    flex-wrap: wrap;
+  }
+
+  .recruiter-job-actions {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  .recruiter-dashboard-actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .wrap {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .nav-in {
+    align-items: flex-start;
+  }
+
+  .nav nav {
+    gap: 0.5rem 0.7rem;
+  }
+
+  .recruiter-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .recruiter-job-form {
+    padding: 1rem;
+  }
+
+  .applicant-detail {
+    padding: 14px;
+  }
+
+  .job-detail-content,
+  .job-apply-panel {
+    padding: 1rem;
+  }
+
+  .candidate-application-filters {
+    max-width: 100%;
+  }
+
+  .recruiter-job-actions {
+    gap: 0.5rem;
+  }
+
+  .jobs-pager {
+    flex-wrap: wrap;
+  }
+
+  .profile-card {
+    padding: 15px;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .nav nav {
+    gap: 0.4rem 0.55rem;
+    font-size: 0.85rem;
+  }
+
+  .jobs-hero {
+    padding: 1.1rem;
+  }
+
+  .job.jobs-job-card {
+    padding: 0.85rem;
+  }
+
+  .recruiter-dashboard-overview {
+    padding: 1rem;
+  }
+}

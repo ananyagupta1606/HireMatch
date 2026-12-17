@@ -6,12 +6,26 @@ const mongoose = require("mongoose");
 
 const app = express();
 
-// Middleware
+
+
+const allowedOrigins = [
+	"http://localhost:5173",
+	"http://localhost:5174",
+	"https://hirematch-job.vercel.app",
+];
+
 app.use(
 	cors({
-		origin: process.env.CLIENT_URL || "http://localhost:5173",
+		origin: (origin, callback) => {
+			if (!origin || allowedOrigins.includes(origin)) {
+				callback(null, true);
+			} else {
+				callback(new Error("Not allowed by CORS"));
+			}
+		},
 	}),
 );
+
 
 app.use(express.json());
 
