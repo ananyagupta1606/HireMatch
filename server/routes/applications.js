@@ -10,6 +10,7 @@ const User = require("../models/User");
 const wrap = require("../utils/wrap");
 const { protect, allow } = require("../middleware/auth");
 const { TRANSITIONS } = require("../utils/stages");
+const closeExpiredInterviews = require("../utils/closeExpiredInterviews");
 const { pipeline } = require("stream/promises");
 const cloudinary = require("../services/cloudinary");
 const INTERVIEW_DURATIONS = [15, 30, 45, 60, 90, 120];
@@ -117,6 +118,7 @@ router.post(
 				},
 				$unset: {
 					interviewAt: 1,
+					interviewClosedAt: 1,
 					interviewDetails: 1,
 					interviewConcern: 1,
 				},
@@ -175,6 +177,7 @@ router.get(
 	protect,
 	allow("candidate"),
 	wrap(async (req, res) => {
+		await closeExpiredInterviews();
 		const apps = await Application.find({
 			candidate: req.user._id,
 		})
@@ -193,6 +196,7 @@ router.get(
 	protect,
 	allow("recruiter"),
 	wrap(async (req, res) => {
+		await closeExpiredInterviews();
 		const jobs = await Job.find({ recruiter: req.user._id }).select("_id").lean();
 		const jobIds = jobs.map((job) => job._id);
 		const requestedPage = req.query.page === undefined ? 1 : Number(req.query.page);
@@ -349,6 +353,7 @@ router.patch(
 	protect,
 	allow("candidate"),
 	wrap(async (req, res) => {
+		await closeExpiredInterviews();
 		const application = await Application.findOne({
 			_id: req.params.id,
 			candidate: req.user._id,
@@ -517,6 +522,7 @@ router.patch(
 	protect,
 	allow("recruiter"),
 	wrap(async (req, res) => {
+		await closeExpiredInterviews();
 		const app = await Application.findById(req.params.id).populate(
 			"job",
 			"recruiter title",
@@ -531,6 +537,11 @@ router.patch(
 		if (app.stage !== "interview") {
 			return res.status(400).json({
 				message: "Move this application to the interview stage first.",
+			});
+		}
+		if (app.interviewClosedAt) {
+			return res.status(400).json({
+				message: "This interview is closed and cannot be rescheduled.",
 			});
 		}
 
@@ -653,6 +664,7 @@ router.post(
 	protect,
 	allow("candidate"),
 	wrap(async (req, res) => {
+		await closeExpiredInterviews();
 		const app = await Application.findOne({
 			_id: req.params.id,
 			candidate: req.user._id,

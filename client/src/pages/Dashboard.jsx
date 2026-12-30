@@ -568,12 +568,12 @@ export default function Dashboard() {
 
         <form id="job-form" className="card recruiter-job-form" onSubmit={saveJob}>
           <div className="recruiter-form-heading">
-            <span className="recruiter-form-heading-icon" aria-hidden="true">
+            {/* <span className="recruiter-form-heading-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24">
                 <rect x="3" y="7" width="18" height="14" rx="2" />
                 <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18m-12 0v2h6v-2" />
               </svg>
-            </span>
+            </span> */}
             <div>
               <span className="recruiter-form-eyebrow">{editingJobId ? 'JOB DETAILS' : 'HIRING'}</span>
               <h2>{editingJobId ? 'Edit Job Opening' : 'Post a Job Opening'}</h2>

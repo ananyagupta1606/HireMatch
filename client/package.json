@@ -9,8 +9,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/lora": "^6.0.2",
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.2",
     "@react-oauth/google": "^0.13.5",
     "axios": "^1.7.2",
+    "framer-motion": "^15.0.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.26.0"

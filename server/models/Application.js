@@ -37,6 +37,7 @@ const appSchema = new Schema(
 			default: "applied",
 		},
 		interviewAt: { type: Date, default: undefined },
+		interviewClosedAt: { type: Date, default: undefined },
 		interviewDurationMinutes: {
 			type: Number,
 			enum: [15, 30, 45, 60, 90, 120],

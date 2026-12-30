@@ -3,6 +3,7 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const mongoose = require("mongoose");
+const closeExpiredInterviews = require("./utils/closeExpiredInterviews");
 
 const app = express();
 
@@ -74,6 +75,15 @@ app.use((err, req, res, next) => {
 mongoose
 	.connect(process.env.MONGO_URI)
 	.then(() => {
+		const closeExpired = () => {
+			closeExpiredInterviews().catch((err) => {
+				console.error("Failed to close expired interviews:", err);
+			});
+		};
+		closeExpired();
+		const interviewExpiryInterval = setInterval(closeExpired, 60_000);
+		interviewExpiryInterval.unref();
+
 		const port = process.env.PORT || 4000;
 
 		app.listen(port, () => {

@@ -34,9 +34,11 @@ const getNextStep = (application) => {
     case 'shortlisted':
       return 'Next: Watch for interview details';
     case 'interview':
-      return application.interviewAt
-        ? 'Next: Prepare for your interview'
-        : 'Next: Wait for interview scheduling';
+      return application.interviewClosedAt
+        ? 'Interview completed'
+        : application.interviewAt
+          ? 'Next: Prepare for your interview'
+          : 'Next: Wait for interview scheduling';
     case 'offered':
       return 'Next: Review your offer';
     case 'rejected':
@@ -483,7 +485,7 @@ export default function MyApplications() {
                         </div>
                       )}
 
-                      {application.stage === 'interview' && (
+                      {application.stage === 'interview' && !application.interviewClosedAt && (
                         <>
                           <button
                             type="button"
@@ -557,6 +559,18 @@ export default function MyApplications() {
                           )}
                         </>
                       )}
+                    </section>
+                  )}
+                  {application.interviewClosedAt && (
+                    <section className="candidate-interview-card" aria-label="Interview closed">
+                      <div className="candidate-interview-heading">
+                        <div>
+                          <span className="candidate-dashboard-eyebrow">INTERVIEW CLOSED</span>
+                          <p>
+                            Completed on {new Date(application.interviewClosedAt).toLocaleString()}.
+                          </p>
+                        </div>
+                      </div>
                     </section>
                   )}
 

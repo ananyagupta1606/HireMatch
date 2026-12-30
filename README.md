@@ -15,7 +15,7 @@ HireMatch is a MERN-based job portal connecting candidates and recruiters. Its k
 - **Recruiter Dashboard:** View and rank applicants by skill-match score.
 - **Recruiter Account Settings:** Update recruiter details or delete the account. Deleting closes open jobs while preserving job and application history.
 - **Applicant management:** Filter/search and sort candidates, track stage totals, and add private recruiter notes.
-- **Interview coordination:** Recruiters can schedule or update online or in-person interviews with duration, a meeting link or address, and instructions. Candidates see the details in My Applications, can download a calendar event with a 30-minute reminder, and can report scheduling conflicts with an optional preferred time. Recruiters can mark concerns as addressed.
+- **Interview coordination:** Recruiters can schedule or update online or in-person interviews with duration, a meeting link or address, and instructions. Scheduled interviews close automatically after their duration ends and cannot be rescheduled. Candidates see the details in My Applications, can download a calendar event with a 30-minute reminder, and can report scheduling conflicts with an optional preferred time. Recruiters can mark concerns as addressed.
 - **Stage Management:** Server-side validation of application stage transitions.
 
 ##  Tech Stack

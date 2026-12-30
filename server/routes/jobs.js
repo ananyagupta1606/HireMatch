@@ -8,6 +8,7 @@ const wrap = require("../utils/wrap");
 const { protect, optionalAuth, allow } = require("../middleware/auth");
 const { matchScore, cleanSkills } = require("../utils/match");
 const { STAGES, TRANSITIONS } = require("../utils/stages");
+const closeExpiredInterviews = require("../utils/closeExpiredInterviews");
 
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -535,6 +536,7 @@ router.get(
 	protect,
 	allow("recruiter"),
 	wrap(async (req, res) => {
+		await closeExpiredInterviews();
 		const job = await Job.findOne({
 			_id: req.params.id,
 			recruiter: req.user._id,

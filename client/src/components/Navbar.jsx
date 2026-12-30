@@ -13,6 +13,15 @@ export default function Navbar() {
 		<header className="nav">
 			<div className="wrap nav-in">
 				<Link to="/" className="brand">
+					<svg className="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+						<path
+							d="m9.2 14.8-1.5 1.5a3 3 0 0 1-4.2-4.2l4-4a3 3 0 0 1 4.2 0m3.1 1.1 1.5-1.5a3 3 0 0 1 4.2 4.2l-4 4a3 3 0 0 1-4.2 0m-4.1-.4 7.6-7.6"
+							stroke="currentColor"
+							strokeWidth="1.8"
+							strokeLinecap="round"
+							strokeLinejoin="round"
+						/>
+					</svg>
 					HireMatch
 				</Link>
 

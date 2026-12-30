@@ -466,7 +466,13 @@ export default function Applicants() {
               </section>
             )}
 
-            {a.stage === 'interview' && (
+            {a.stage === 'interview' && a.interviewClosedAt && (
+              <p className="muted">
+                Interview closed on {new Date(a.interviewClosedAt).toLocaleString()}. This interview cannot be rescheduled.
+              </p>
+            )}
+
+            {a.stage === 'interview' && !a.interviewClosedAt && (
               <div className="interview-schedule">
                 <header className="interview-schedule-heading">
                   <div>

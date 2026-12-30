@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import api, { errMsg } from "../api.js";
 import JobCard from "../components/JobCard.jsx";
+import HeroField from "../components/HeroField.jsx";
 import { useAuth } from "../AuthContext.jsx";
 import { Link } from "react-router-dom";
 
@@ -15,6 +17,7 @@ const EMPTY = {
 
 export default function Jobs() {
 	const { user } = useAuth();
+	const reduceMotion = useReducedMotion();
 
 	const [form, setForm] = useState(EMPTY);
 	const [filters, setFilters] = useState(EMPTY);
@@ -74,10 +77,16 @@ export default function Jobs() {
 
 	return (
 		<div className="jobs-page">
-			<section className="jobs-hero">
+			<motion.section
+				className="jobs-hero"
+				initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+				animate={{ opacity: 1, y: 0 }}
+				transition={{ duration: reduceMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
+			>
+				<HeroField />
 				<div className="jobs-hero-copy">
 					<span className="jobs-eyebrow">YOUR NEXT CHAPTER</span>
-					<h1>Find a Role That Fits You.</h1>
+					<h1>Find a Role That <span>Fits You.</span></h1>
 					<p>
 						Explore opportunities that match your skills, goals, and
 						the way you want to work.
@@ -98,8 +107,6 @@ export default function Jobs() {
 					)}
 				</div>
 				<div className="jobs-hero-art" aria-hidden="true">
-					<div className="jobs-art-orbit jobs-art-orbit--one" />
-					<div className="jobs-art-orbit jobs-art-orbit--two" />
 					<div className="jobs-art-card">
 						<span className="jobs-art-mark">H</span>
 						<span className="jobs-art-line jobs-art-line--long" />
@@ -112,7 +119,7 @@ export default function Jobs() {
 						<span className="jobs-art-check">✓</span>
 					</div>
 				</div>
-			</section>
+			</motion.section>
 
 			<form className="jobs-filters" onSubmit={search}>
 				<div className="jobs-filter-heading">
@@ -239,8 +246,19 @@ export default function Jobs() {
 					</div>
 				) : (
 					<div className="jobs-grid">
-						{data.jobs.map((job) => (
-							<JobCard key={job._id} job={job} />
+						{data.jobs.map((job, index) => (
+							<motion.div
+								key={job._id}
+								initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+								whileInView={{ opacity: 1, y: 0 }}
+								viewport={{ once: true, amount: 0.12 }}
+								transition={{
+									duration: reduceMotion ? 0 : 0.38,
+									delay: reduceMotion ? 0 : Math.min(index * 0.055, 0.22),
+								}}
+							>
+								<JobCard job={job} />
+							</motion.div>
 						))}
 					</div>
 				)}
