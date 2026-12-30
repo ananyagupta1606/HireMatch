@@ -9,16 +9,39 @@ const app = express();
 
 
 
-const allowedOrigins = [
+const allowedOrigins = new Set([
 	"http://localhost:5173",
 	"http://localhost:5174",
 	"https://hirematch-job.vercel.app",
-];
+	...(process.env.CORS_ORIGINS
+		? process.env.CORS_ORIGINS.split(",").map((origin) => origin.trim())
+		: []),
+	...(process.env.CLIENT_URL ? [process.env.CLIENT_URL.trim()] : []),
+]);
+
+const isAllowedOrigin = (origin) => {
+	if (!origin || allowedOrigins.has(origin)) {
+		return true;
+	}
+
+	try {
+		const url = new URL(origin);
+		return (
+			url.protocol === "https:" &&
+			(url.hostname === "hirematch-job.vercel.app" ||
+				url.hostname.endsWith(".hirematch-job.vercel.app") ||
+				(url.hostname.startsWith("hirematch-job-") &&
+					url.hostname.endsWith(".vercel.app")))
+		);
+	} catch {
+		return false;
+	}
+};
 
 app.use(
 	cors({
 		origin: (origin, callback) => {
-			if (!origin || allowedOrigins.includes(origin)) {
+			if (isAllowedOrigin(origin)) {
 				callback(null, true);
 			} else {
 				callback(new Error("Not allowed by CORS"));
@@ -52,6 +75,10 @@ app.use((req, res) => {
 app.use((err, req, res, next) => {
 	if (res.headersSent) {
 		return next(err);
+	}
+
+	if (err.message === "Not allowed by CORS") {
+		return res.status(403).json({ message: "Not allowed by CORS" });
 	}
 
 	if (err.name === "CastError") {
